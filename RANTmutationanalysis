@@ -1,0 +1,271 @@
+## 	Source paper:	https://journals.asm.org/doi/10.1128/mbio.00243-26
+##	Reanalysis of the phage resistant RANT mutants
+
+##:	Download the reference genome from GenBank mPAO1: CP027857.1
+##	Download data from Zonodo: https://zenodo.org/records/18404255?preview_file=PRMs.zip
+Here is the raw sequencing data used for reanalysis:
+RANT1:	PO42_20_S160_R1_001.fastq.gz 	PO42_20_S160_R2_001.fastq.gz
+RANT2:	PO42_22_S161_R1_001.fastq.gz 	PO42_22_S161_R2_001.fastq.gz
+RANT3:	PO42_23_S162_R1_001.fastq.gz 	PO42_23_S162_R2_001.fastq.gz
+RANT4:	P043_19_S234_R1_001.fastq.gz 	P043_19_S234_R2_001.fastq.gz
+RANT5:	PO44_2_S354_R1_001.fastq.gz	PO44_2_S354_R2_001.fastq.gz
+RANT6	PO44_5_S358_R1_001.fastq.gz	PO44_5_S358_R2_001.fastq.gz
+RANT7:	PO44_7_S1_R1_001.fastq.gz	PO44_7_S1_R2_001.fastq.gz
+RANT8:	PO44_8_S359_R1_001.fastq.gz	PO44_8_S359_R2_001.fastq.gz
+1. Trimm low quality nucleotides and reads shorter than 36 nucleotides using Trimmonic v0.39
+###RANT1: 
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO42_20_S160_R1_001.fastq.gz ./PO42_20_S160_R2_001.fastq.gz ./PO42_20_S160_R1_001.TrimmedP.fastq.gz ./PO42_20_S160_R1_001.TrimmedU.fastq.gz ./PO42_20_S160_R2_001.TrimmedP.fastq.gz ./PO42_20_S160_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+
+##RANT2:
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO42_22_S161_R1_001.fastq.gz ./PO42_22_S161_R2_001.fastq.gz ./PO42_22_S161_R1_001.TrimmedP.fastq.gz ./PO42_22_S161_R1_001.TrimmedU.fastq.gz ./PO42_22_S161_R2_001.TrimmedP.fastq.gz ./PO42_22_S161_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+##RANT3
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO42_23_S162_R1_001.fastq.gz ./PO42_23_S162_R2_001.fastq.gz ./PO42_23_S162_R1_001.TrimmedP.fastq.gz ./PO42_23_S162_R1_001.TrimmedU.fastq.gz ./PO42_23_S162_R2_001.TrimmedP.fastq.gz ./PO42_23_S162_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+##RANT4:
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./P043_19_S234_R1_001.fastq.gz ./P043_19_S234_R2_001.fastq.gz ./P043_19_S234_R1_001.TrimmedP.fastq.gz ./P043_19_S234_R1_001.TrimmedU.fastq.gz ./P043_19_S234_R2_001.TrimmedP.fastq.gz ./P043_19_S234_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+##RANT5:
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO44_2_S354_R1_001.fastq.gz ./PO44_2_S354_R2_001.fastq.gz ./PO44_2_S354_R1_001.TrimmedP.fastq.gz ./PO44_2_S354_R1_001.TrimmedU.fastq.gz ./PO44_2_S354_R2_001.TrimmedP.fastq.gz ./PO44_2_S354_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+
+##RANT6
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO44_5_S358_R1_001.fastq.gz ./PO44_5_S358_R2_001.fastq.gz ./PO44_5_S358_R1_001.TrimmedP.fastq.gz ./PO44_5_S358_R1_001.TrimmedU.fastq.gz ./PO44_5_S358_R2_001.TrimmedP.fastq.gz ./PO44_5_S358_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+
+##RANT7:
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO44_7_S1_R1_001.fastq.gz ./PO44_7_S1_R2_001.fastq.gz ./PO44_7_S1_R1_001.TrimmedP.fastq.gz ./PO44_7_S1_R1_001.TrimmedU.fastq.gz ./PO44_7_S1_R2_001.TrimmedP.fastq.gz ./PO44_7_S1_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+
+##RANT8:
+java -jar /home/vl318/CommonBioimformaticTools/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 ./PO44_8_S359_R1_001.fastq.gz ./PO44_8_S359_R2_001.fastq.gz ./PO44_8_S359_R1_001.TrimmedP.fastq.gz ./PO44_8_S359_R1_001.TrimmedU.fastq.gz ./PO44_8_S359_R2_001.TrimmedP.fastq.gz ./PO44_8_S359_R2_001.TrimmedU.fastq.gz SLIDINGWINDOW:4:20 MINLEN:36
+
+
+2. Mapping the read to the reference genome (mPAO1: CP027857.1), 
+##first index the assembly using bowtie2 version 2.5.4
+
+bowtie2-build CP027857.1.fasta CP027857.1
+
+### and map the reads using the --very-sensitive mode to mPAO1
+##RANT1
+bowtie2 --very-sensitive -x CP027857.1 -1 PO42_20_S160_R1_001.TrimmedP.fastq.gz -2 PO42_20_S160_R2_001.TrimmedP.fastq.gz > RANT1_mPAO1_Mapping.sam
+1046868 reads; of these:
+  1046868 (100.00%) were paired; of these:
+    277439 (26.50%) aligned concordantly 0 times
+    755141 (72.13%) aligned concordantly exactly 1 time
+    14288 (1.36%) aligned concordantly >1 times
+    ----
+    277439 pairs aligned concordantly 0 times; of these:
+      220292 (79.40%) aligned discordantly 1 time
+    ----
+    57147 pairs aligned 0 times concordantly or discordantly; of these:
+      114294 mates make up the pairs; of these:
+        50965 (44.59%) aligned 0 times
+        52152 (45.63%) aligned exactly 1 time
+        11177 (9.78%) aligned >1 times
+97.57% overall alignment rate
+
+##RANT2
+bowtie2 --very-sensitive -x CP027857.1 -1 PO42_22_S161_R1_001.TrimmedP.fastq.gz -2 PO42_22_S161_R2_001.TrimmedP.fastq.gz > RANT2_mPAO1_Mapping.sam
+1583013 reads; of these:
+  1583013 (100.00%) were paired; of these:
+    286731 (18.11%) aligned concordantly 0 times
+    1271305 (80.31%) aligned concordantly exactly 1 time
+    24977 (1.58%) aligned concordantly >1 times
+    ----
+    286731 pairs aligned concordantly 0 times; of these:
+      213151 (74.34%) aligned discordantly 1 time
+    ----
+    73580 pairs aligned 0 times concordantly or discordantly; of these:
+      147160 mates make up the pairs; of these:
+        69845 (47.46%) aligned 0 times
+        66142 (44.95%) aligned exactly 1 time
+        11173 (7.59%) aligned >1 times
+97.79% overall alignment rate
+
+# RANT3
+bowtie2 --very-sensitive -x CP027857.1 -1 PO42_23_S162_R1_001.TrimmedP.fastq.gz -2 PO42_23_S162_R2_001.TrimmedP.fastq.gz > RANT3_mPAO1_Mapping.sam
+1840536 reads; of these:
+  1840536 (100.00%) were paired; of these:
+    304768 (16.56%) aligned concordantly 0 times
+    1505831 (81.81%) aligned concordantly exactly 1 time
+    29937 (1.63%) aligned concordantly >1 times
+    ----
+    304768 pairs aligned concordantly 0 times; of these:
+      211026 (69.24%) aligned discordantly 1 time
+    ----
+    93742 pairs aligned 0 times concordantly or discordantly; of these:
+      187484 mates make up the pairs; of these:
+        88391 (47.15%) aligned 0 times
+        87435 (46.64%) aligned exactly 1 time
+        11658 (6.22%) aligned >1 times
+97.60% overall alignment rate
+
+
+#RANT4
+bowtie2 --very-sensitive -x CP027857.1 -1 P043_19_S234_R1_001.TrimmedP.fastq.gz -2 P043_19_S234_R2_001.TrimmedP.fastq.gz > RANT4_mPAO1_Mapping.sam
+1211685 reads; of these:
+  1211685 (100.00%) were paired; of these:
+    301406 (24.87%) aligned concordantly 0 times
+    892692 (73.67%) aligned concordantly exactly 1 time
+    17587 (1.45%) aligned concordantly >1 times
+    ----
+    301406 pairs aligned concordantly 0 times; of these:
+      243361 (80.74%) aligned discordantly 1 time
+    ----
+    58045 pairs aligned 0 times concordantly or discordantly; of these:
+      116090 mates make up the pairs; of these:
+        51949 (44.75%) aligned 0 times
+        51360 (44.24%) aligned exactly 1 time
+        12781 (11.01%) aligned >1 times
+97.86% overall alignment rate
+
+##RANT5
+bowtie2 --very-sensitive -x CP027857.1 -1 PO44_2_S354_R1_001.TrimmedP.fastq.gz -2 PO44_2_S354_R2_001.TrimmedP.fastq.gz > RANT5_mPAO1_Mapping.sam
+1928453 reads; of these:
+  1928453 (100.00%) were paired; of these:
+    516954 (26.81%) aligned concordantly 0 times
+    1386374 (71.89%) aligned concordantly exactly 1 time
+    25125 (1.30%) aligned concordantly >1 times
+    ----
+    516954 pairs aligned concordantly 0 times; of these:
+      497165 (96.17%) aligned discordantly 1 time
+    ----
+    19789 pairs aligned 0 times concordantly or discordantly; of these:
+      39578 mates make up the pairs; of these:
+        6779 (17.13%) aligned 0 times
+        11277 (28.49%) aligned exactly 1 time
+        21522 (54.38%) aligned >1 times
+99.82% overall alignment rate
+##RANT6
+bowtie2 --very-sensitive -x CP027857.1 -1 PO44_5_S358_R1_001.TrimmedP.fastq.gz -2 PO44_5_S358_R2_001.TrimmedP.fastq.gz > RANT6_mPAO1_Mapping.sam
+2323870 reads; of these:
+  2323870 (100.00%) were paired; of these:
+    458947 (19.75%) aligned concordantly 0 times
+    1831624 (78.82%) aligned concordantly exactly 1 time
+    33299 (1.43%) aligned concordantly >1 times
+    ----
+    458947 pairs aligned concordantly 0 times; of these:
+      299935 (65.35%) aligned discordantly 1 time
+    ----
+    159012 pairs aligned 0 times concordantly or discordantly; of these:
+      318024 mates make up the pairs; of these:
+        297756 (93.63%) aligned 0 times
+        7237 (2.28%) aligned exactly 1 time
+        13031 (4.10%) aligned >1 times
+93.59% overall alignment rate
+
+##RANT7
+bowtie2 --very-sensitive -x CP027857.1 -1 PO44_7_S1_R1_001.TrimmedP.fastq.gz -2 PO44_7_S1_R2_001.TrimmedP.fastq.gz > RANT7_mPAO1_Mapping.sam
+1028563 reads; of these:
+  1028563 (100.00%) were paired; of these:
+    497092 (48.33%) aligned concordantly 0 times
+    520992 (50.65%) aligned concordantly exactly 1 time
+    10479 (1.02%) aligned concordantly >1 times
+    ----
+    497092 pairs aligned concordantly 0 times; of these:
+      476867 (95.93%) aligned discordantly 1 time
+    ----
+    20225 pairs aligned 0 times concordantly or discordantly; of these:
+      40450 mates make up the pairs; of these:
+        6733 (16.65%) aligned 0 times
+        11560 (28.58%) aligned exactly 1 time
+        22157 (54.78%) aligned >1 times
+99.67% overall alignment rate
+
+##RANT8 
+bowtie2 --very-sensitive -x CP027857.1 -1 PO44_8_S359_R1_001.TrimmedP.fastq.gz -2 PO44_8_S359_R2_001.TrimmedP.fastq.gz > RANT8_mPAO1_Mapping.sam
+2166315 reads; of these:
+  2166315 (100.00%) were paired; of these:
+    357554 (16.51%) aligned concordantly 0 times
+    1775463 (81.96%) aligned concordantly exactly 1 time
+    33298 (1.54%) aligned concordantly >1 times
+    ----
+    357554 pairs aligned concordantly 0 times; of these:
+      331849 (92.81%) aligned discordantly 1 time
+    ----
+    25705 pairs aligned 0 times concordantly or discordantly; of these:
+      51410 mates make up the pairs; of these:
+        29208 (56.81%) aligned 0 times
+        7700 (14.98%) aligned exactly 1 time
+        14502 (28.21%) aligned >1 times
+99.33% overall alignment rate
+
+3. Convert .sam files into .bam files and sort them using samtools 1.22.1
+
+samtools view -b RANT1_mPAO1_Mapping.sam | samtools sort -o RANT1_mPAO1_Mapping.sorted.bam
+samtools view -b RANT2_mPAO1_Mapping.sam | samtools sort -o RANT2_mPAO1_Mapping.sorted.bam
+samtools view -b RANT3_mPAO1_Mapping.sam | samtools sort -o RANT3_mPAO1_Mapping.sorted.bam
+samtools view -b RANT4_mPAO1_Mapping.sam | samtools sort -o RANT4_mPAO1_Mapping.sorted.bam
+samtools view -b RANT5_mPAO1_Mapping.sam | samtools sort -o RANT5_mPAO1_Mapping.sorted.bam
+samtools view -b RANT6_mPAO1_Mapping.sam | samtools sort -o RANT6_mPAO1_Mapping.sorted.bam
+samtools view -b RANT7_mPAO1_Mapping.sam | samtools sort -o RANT7_mPAO1_Mapping.sorted.bam
+samtools view -b RANT8_mPAO1_Mapping.sam | samtools sort -o RANT8_mPAO1_Mapping.sorted.bam
+
+4. Call variants using freebayes v1.3.10
+
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT1_mPAO1_Mapping.sorted.bam > RANT1_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT2_mPAO1_Mapping.sorted.bam > RANT2_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT3_mPAO1_Mapping.sorted.bam > RANT3_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT4_mPAO1_Mapping.sorted.bam > RANT4_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT5_mPAO1_Mapping.sorted.bam > RANT5_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT6_mPAO1_Mapping.sorted.bam > RANT6_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT7_mPAO1_Mapping.sorted.bam > RANT7_mPAO1_Mapping.vcf
+freebayes -p 1 --min-alternate-fraction 0.4 --min-coverage 30 -f CP027857.1.fasta RANT8_mPAO1_Mapping.sorted.bam > RANT8_mPAO1_Mapping.vcf
+
+
+5. Index the .bam file using samtools 1.22.1 [so that the alignment file can be visualized using IGV tool]
+
+samtools index -b RANT1_mPAO1_Mapping.sorted.bam
+samtools index -b RANT2_mPAO1_Mapping.sorted.bam
+samtools index -b RANT3_mPAO1_Mapping.sorted.bam
+samtools index -b RANT4_mPAO1_Mapping.sorted.bam
+samtools index -b RANT5_mPAO1_Mapping.sorted.bam
+samtools index -b RANT6_mPAO1_Mapping.sorted.bam
+samtools index -b RANT7_mPAO1_Mapping.sorted.bam
+samtools index -b RANT8_mPAO1_Mapping.sorted.bam
+
+6. Visually check the mutations using IGV v2.15.4
+Note 1: C4645232A exists in all RANTS mutants relative to the reference genome. This variant is preexisting in the parenatl strain mPAO1.
+##	RANT1: 	ATCCCAACATGCG	5071276	AG	Gene:	MPAO1_24000	Product:	type 4a pilus biogenesis protein PilC
+##	RANT2: 	CAC	5095513	CAAC		Gene:	MPAO1_24120	Product: 	type 4 fimbriae expression regulatory protein PilR
+##	RANT3:	CTTCC	5069924	CTCC		Gene:	MPAO1_23995	Product:	type 4 fimbrial assembly protein PilB
+##	RANT4:	GTTCA	2195429 GTTTCA		Gene:	MPAO1_10490	Product:	pilus assembly protein PilZ
+##	RANT5:	T5094912C			Gene:	MPAO1_24120	Product:	type 4 fimbriae expression regulatory protein PilR
+##	RANT6:	ATCCCAACATGCG 5071276 AG	Gene:	MPAO1_24000	Product:	type 4a pilus biogenesis protein PilC
+##	RANT7:	A5095320C			Gene:	MPAO1_24120	Product:	type 4 fimbriae expression regulatory protein PilR
+##	RANT8: 	A5095320C			Gene:	MPAO1_24120	Product:	type 4 fimbriae expression regulatory protein PilR
+7. Add genome to snpeff database
+# Create directory for this new genome
+cd /path/to/snpEff/data/
+mkdir CP027857.1
+cd CP027857.1
+
+vi snpEff.config
+Add this
+# Pseudomonas aeruginosa CP027857.1
+    CP027857.1.genome : Pseudomonas aeruginosa strain CP027857.1
+            Pseudomonas.chromosomes : CP027857.1
+            Pseudomonas.CP027857.1_F.codonTable : Bacterial_and_Plant_Plastid
+            Pseudomonas.CP027857.1.codonTable : Bacterial_and_Plant_Plastid
+
+cd /path/to/snpEff
+java -jar snpEff.jar build -genbank -v CP027857.1	
+
+8. Annotate the mutations with snpeff
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT1_mPAO1_Mapping.vcf >  RANT1_mPAO1_Mapping.ann.vcf	
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT2_mPAO1_Mapping.vcf >  RANT2_mPAO1_Mapping.ann.vcf
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT4_mPAO1_Mapping.vcf >  RANT4_mPAO1_Mapping.ann.vcf	
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT5_mPAO1_Mapping.vcf >  RANT5_mPAO1_Mapping.ann.vcf
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT6_mPAO1_Mapping.vcf >  RANT6_mPAO1_Mapping.ann.vcf
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT7_mPAO1_Mapping.vcf >  RANT7_mPAO1_Mapping.ann.vcf
+
+java -jar /home/vl318/CommonBioimformaticTools/snpEff/snpEff.jar ann -c /home/vl318/CommonBioimformaticTools/snpEff/snpEff.config -dataDir /home/vl318/CommonBioimformaticTools/snpEff/data/ CP027857.1 RANT8_mPAO1_Mapping.vcf >  RANT8_mPAO1_Mapping.ann.vcf
+
